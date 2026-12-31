@@ -46,6 +46,9 @@ input[type=range]{width:100%;accent-color:var(--y);height:34px;touch-action:none
 .pr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:7px 0;border-top:1px solid rgba(246,241,220,.16)}.who{flex:1 1 210px;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;min-height:44px}.who i{width:16px;height:16px;border-radius:50%;flex:none}.who small{font-weight:400;font-size:14px;color:#d3cba9}#ptl{width:min(760px,100%)}
 .btn.sm{min-height:44px;padding:0 14px;font-size:15px}.btn.hot{background:#ff6a55;color:#17140a}
 .note{color:var(--dim);font-size:15px;max-width:52ch}
+/* settings: two columns when there is room, and it scrolls from the top when there is not */
+#sets{justify-content:flex-start;gap:16px}#sets>:first-child{margin-top:auto}#sets>:last-child{margin-bottom:auto}.grp{display:grid;gap:26px 48px;width:min(780px,100%)}.grp .col{width:100%;gap:13px}.grp h3{font-size:17px;color:var(--y)}#sets .note{color:#cfc7a9;font-size:14px}#sets .note:empty{display:none}#sMus+.row{margin-top:4px}
+#mtr{height:8px;margin-top:10px;background:rgba(246,241,220,.16);display:none}#mtr.on{display:block}#mtr i{display:block;height:100%;width:0;background:var(--y)}#mtr+.note{margin-top:8px}@media(min-width:640px){.grp{grid-template-columns:1fr 1fr}}select{text-overflow:ellipsis;padding-right:40px!important}
 .warn{color:#ffb39f}
 .help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px 34px;max-width:900px}
 .help h3{font-size:17px;color:var(--y);margin-bottom:3px}.help p{font-size:15px;color:#d8d1b8}
@@ -149,19 +152,26 @@ kbd{font:600 13px var(--mono);background:rgba(246,241,220,.14);padding:2px 7px;b
   <div><h3>Level 4</h3><p>One of your friends is not your friend. It never carries a light.</p></div>
   <div><h3>PC</h3><p><kbd>WASD</kbd> move <kbd>Shift</kbd> run <kbd>C</kbd> crouch <kbd>E</kbd> use <kbd>F</kbd> torch <kbd>Q</kbd> drink <kbd>1</kbd>–<kbd>6</kbd> call out <kbd>V</kbd> mic <kbd>P</kbd> party <kbd>Esc</kbd> pause</p></div>
   <div><h3>Phone</h3><p>Left thumb moves, push the stick right out to run. Right thumb looks. Headphones make it far worse, in a good way.</p></div>
-  <div><h3>Voice chat</h3><p>Turn on your mic in the lobby, or in the game with V or the mic button. Friends hear you when you are close, and walls muffle you. Use headphones so you do not echo.</p></div>
+  <div><h3>Voice chat</h3><p>Turn on your mic in the lobby, or in the game with V or the mic button. Friends hear you when you are close, and walls muffle you. Use headphones so you do not echo. Pick your microphone and headphones in Settings.</p></div>
   <div><h3>Party</h3><p>Pause, then Party. Mute someone's voice and callouts there. The host can also kick, block, lock the room, bring a stuck friend over or restart.</p></div>
   <div><h3>Dark screen?</h3><p>Raise the brightness in Settings until you can just make out the walls.</p></div>
 </div><div><button class="btn" data-back>Back</button></div></section>
-<section class="scr solid hide" id="sets"><h2>Settings</h2><div class="col">
-  <div><label for="sSens">Look speed</label><input type="range" id="sSens" min=".3" max="2.5" step=".05"></div>
+<section class="scr solid hide" id="sets"><h2>Settings</h2><div class="grp">
+  <div class="col"><h3>Sound</h3>
   <div><label for="sVol">Volume</label><input type="range" id="sVol" min="0" max="1" step=".02"></div>
+  <div><label for="sMus">Music volume</label><input type="range" id="sMus" min="0" max="1" step=".02"><div class="row"><button class="btn sm" id="mNext">Next song</button><span class="note" id="mNow"></span></div></div>
   <div><label for="sVv">Voice chat volume</label><input type="range" id="sVv" min="0" max="2" step=".05"></div>
-  <div><label for="sMic">Microphone</label><select id="sMic"><option value="open">Always on, until you mute</option><option value="ptt">Hold to talk</option></select></div>
+  <div><label for="sIn">Microphone</label><select id="sIn"></select></div>
+  <div id="outR"><label for="sOut">Headphones or speakers</label><select id="sOut"></select></div><p class="note hide" id="outN"></p>
+  <div><div class="row"><button class="btn sm" id="ioT">Test mic</button><button class="btn sm" id="ioS">Test sound</button></div><div id="mtr" aria-hidden="true"><i></i></div><p class="note" id="ioN" role="status"></p></div>
+  <div><label for="sMic">Talking</label><select id="sMic"><option value="open">Always on, until you mute</option><option value="ptt">Hold to talk</option></select></div></div>
+  <div class="col"><h3>Game</h3>
+  <div><label for="sSens">Look speed</label><input type="range" id="sSens" min=".3" max="2.5" step=".05"></div>
   <div><label for="sBri">Brightness</label><input type="range" id="sBri" min=".7" max="1.9" step=".05"></div>
   <div><label for="sShk">Camera shake</label><input type="range" id="sShk" min="0" max="1" step=".1"></div>
   <div><label for="sQ">Picture quality</label><select id="sQ"><option value="auto">Automatic</option><option value="low">Low, fastest</option><option value="med">Medium</option><option value="high">High</option></select></div>
-  <div class="row"><button class="btn" id="sFull">Full screen</button><button class="btn pri" data-back>Done</button></div></div></section>
+  <div class="row"><button class="btn" id="sFull">Full screen</button></div></div></div>
+  <div class="row"><button class="btn pri" data-back>Done</button></div></section>
 <section class="scr solid hide" id="inst"><h2>Add to home screen</h2><div class="help" id="instb"></div><div><button class="btn" data-back>Back</button></div></section>
 <section class="scr hide" id="pause"><h2>Paused</h2><p class="note" id="pinfo"></p><div class="col"><button class="btn pri" id="pGo">Back to the game</button><button class="btn" id="pParty">Party</button><button class="btn" id="pSet">Settings</button><button class="btn" id="pHelp">How to survive</button><button class="btn" id="pQuit">Leave game</button></div></section>
 <section class="scr solid hide" id="party"><h2>Party</h2><p class="note" id="ptn"></p><div id="ptl"></div>
@@ -207,7 +217,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('bkrm.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('bkrm.' + k, JSON.stringify(v)); } catch (e) { } }
 };
-const OPT = Object.assign({ name: '', sens: 1, vol: 0.9, bright: 1, quality: 'auto', shake: 1, invert: false, mic: 0, talk: 'open', vvol: 1.2 }, store.get('opt', {}));
+const OPT = Object.assign({ name: '', sens: 1, vol: 0.9, bright: 1, quality: 'auto', shake: 1, invert: false, mic: 0, talk: 'open', vvol: 1.2, mvol: .7, inId: '', inNm: '', outId: '', outNm: '' }, store.get('opt', {}));
 const saveOpt = () => store.set('opt', OPT);
 
 /* ---------- matrices (column major) ---------- */
@@ -1128,7 +1138,7 @@ const SND = {
     if (!this.ctx) {
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
       const c = this.ctx = new AC({ latencyHint: 'interactive' }); this.out = c.createGain(); this.out.gain.value = OPT.vol; const cp = c.createDynamicsCompressor(); cp.threshold.value = -14; cp.knee.value = 12; cp.ratio.value = 7; cp.attack.value = .003; cp.release.value = .18; this.out.connect(cp); cp.connect(c.destination);
-      this.mus = c.createGain(); this.mus.connect(this.out); this.dry = c.createGain(); this.dry.connect(this.out); this.rv = c.createConvolver(); this.rvg = c.createGain(); this.rvg.gain.value = .55; this.wet = c.createGain(); this.wet.connect(this.rv); this.rv.connect(this.rvg); this.rvg.connect(this.out); this.ir(1.2, .3); this.mk();
+      this.mus = c.createGain(); this.mus.connect(this.out); this.dry = c.createGain(); this.dry.connect(this.out); this.rv = c.createConvolver(); this.rvg = c.createGain(); this.rvg.gain.value = .55; this.wet = c.createGain(); this.wet.connect(this.rv); this.rv.connect(this.rvg); this.rvg.connect(this.out); this.ir(1.2, .3); this.mk(); IO.apply();
       /* a silent <audio> loop keeps iPhones playing even with the side switch on mute */
       if (IS_IOS) try { const n = 2205, b = new Uint8Array(44 + n), v = new DataView(b.buffer), w = (o, s) => { for (let i = 0; i < s.length; i++) b[o + i] = s.charCodeAt(i); }; w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 22050, true); v.setUint32(28, 22050, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true); b.fill(128, 44); this.sil = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' }))); this.sil.loop = true; this.sil.setAttribute('playsinline', ''); } catch (e) { }
     }
@@ -1152,6 +1162,190 @@ const SND = {
   },
   stopAll(k = .3) { for (const h of [...this.loops]) h.stop(k); },
   listen(x, y, z, B) { this.lx = x; this.lz = z; if (!this.ctx) return; const l = this.ctx.listener; if (l.positionX) { l.positionX.value = x; l.positionY.value = y; l.positionZ.value = z; l.forwardX.value = B.f[0]; l.forwardY.value = B.f[1]; l.forwardZ.value = B.f[2]; l.upX.value = B.u[0]; l.upY.value = B.u[1]; l.upZ.value = B.u[2]; } else { l.setPosition(x, y, z); l.setOrientation(...B.f, ...B.u); } this.ot = (this.ot || 0) + 1; if (this.ot % 9 === 0) for (const h of this.loops) if (h.f) h.f.frequency.setTargetAtTime(this.occ(h.x, h.z) ? 700 : 16000, this.ctx.currentTime, .12); }
+};
+
+/* ---------- music ----------
+   Original pieces, kept as written notes. A small band plays each one into memory the first time it is needed,
+   in a worker, so there are no music files, loading does not get longer and the game does not stutter.
+   This function is also handed to the worker as text, so it may only use what is inside it. */
+function musicLab(rng) {
+const SR = 22050, TAU = Math.PI * 2, K = 32, TS = 4096, clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t, smooth = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+const NN = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 }, note = s => typeof s === 'number' ? s : NN[s[0]] + (s[1] === '#' ? 1 : s[1] === 'b' ? -1 : 0) + 12 * (+s[s.length - 1] + 1), hz = n => 440 * Math.pow(2, (n - 69) / 12);
+/* one turn of each wave, with only the overtones that fit below the top of the range */
+const PN = [0, 1, .52, .3, .22, .12, .09, .05, .04, .02], SH = { sin: h => h === 1 ? 1 : 0, saw: h => .64 / h, sqr: h => h & 1 ? 1.1 / h : 0, tri: h => h & 1 ? (h % 4 === 1 ? .81 : -.81) / (h * h) : 0, pno: h => (PN[h] || 0) * .62 }, TB = {}, HN = [48, 32, 24, 16, 12, 8, 6, 4, 3, 2, 1];
+const tab = (w, f) => { const m = SR * .46 / f, H = w === 'sin' ? 1 : HN.find(h => h <= m) || 1, k = w + H; if (TB[k]) return TB[k]; const a = TB[k] = new Float32Array(TS); for (let h = 1; h <= H; h++) { const g = SH[w](h); if (g) for (let i = 0; i < TS; i++) a[i] += g * Math.sin(TAU * h * i / TS); } return a; };
+const NZ = (() => { const r = rng(5), a = new Float32Array(65536); for (let i = 0; i < 65536; i++) a[i] = r() * 2 - 1; return a; })();
+class Svf { constructor() { this.a = this.b = 0; } set(f, q) { const g = Math.tan(Math.PI * clamp(f, 15, SR * .45) / SR); this.k = 1 / q; this.A = 1 / (1 + g * (g + this.k)); this.C = g * this.A; this.D = g * this.C; return this; } lp(x, n) { let { a, b, A, C, D } = this; for (let i = 0; i < n; i++) { const v = x[i] - b, y = A * a + C * v, z = b + C * a + D * v; a = 2 * y - a; b = 2 * z - b; x[i] = z; } this.a = a; this.b = b; } bp(x, o, n, g) { let { a, b, A, C, D } = this; g *= this.k; for (let i = 0; i < n; i++) { const v = x[i] - b, y = A * a + C * v, z = b + C * a + D * v; a = 2 * y - a; b = 2 * z - b; o[i] += y * g; } this.a = a; this.b = b; } }
+class Band {
+  /* o: bpm, beats, wow (tape wobble), lp / hp (how old the speaker sounds), rev, revT, low (how much deep bass stays), hiss, crack */
+  constructor(o) { this.o = o; this.q = 60 / o.bpm; this.N = Math.round((o.beats * this.q + (o.once ? 5 : 0)) * SR); this.L = new Float32Array(this.N); this.R = new Float32Array(this.N); this.r = rng(o.seed || 7); this.x = new Float32Array(K); this.y = new Float32Array(K); this.sg = []; }
+  /* one sounding note. Whatever rings past the end lands back on the start, so the loop has no seam
+     f, w, g: oscillators   a, s, d, r: attack, fade while held, held for, release   lf, lt, lm: filter from-to-speed, wobble   bp: vowels   vb: vibrato   tr: tremolo   ev, gl: own volume and pitch curves */
+  tone(t, o) {
+    const { N, L, R, x, y } = this, wrap = !this.o.once, M = o.f.length, a = Math.max(1, o.a * SR | 0), gate = Math.max(a, o.d * SR | 0), kr = Math.exp(-4 / (o.r * SR)), ks = o.s ? Math.exp(-1 / (o.s * SR)) : 1, up = o.v / a, W = o.f.map((f, i) => tab(Array.isArray(o.w) ? o.w[i] : o.w || 'sin', f)), ph = o.f.map(() => o.p0 ? 0 : this.r()), pn = ((o.p || 0) + 1) * Math.PI / 4, pl = Math.cos(pn), pr = Math.sin(pn), F = o.lf ? new Svf() : null, V = o.bp ? o.bp.map(b => new Svf().set(b[0], b[1])) : null, vp = this.r() * TAU, fl = o.v * 4e-4;
+    let e = 0, i = 0, at = Math.max(0, t * SR | 0) % N; const cap = gate + o.r * SR * 3;
+    while (i < cap) {
+      const u = i / SR, m = (o.vb ? 1 + o.vb[1] * Math.sin(TAU * o.vb[0] * u + vp) * Math.min(1, u * 2.5) : 1) * (o.gl ? o.gl(u) : 1), z = (o.tr ? 1 + o.tr[1] * Math.sin(TAU * o.tr[0] * u) : 1) * (o.ev ? o.ev(u) : 1), zl = z * pl, zr = z * pr; x.fill(0);
+      for (let k = 0; k < M; k++) { const T = W[k], c = o.f[k] * m / SR, g = o.g ? o.g[k] : 1; let p = ph[k]; for (let j = 0; j < K; j++) { x[j] += T[p * TS | 0] * g; p += c; if (p >= 1) p -= 1; } ph[k] = p; }
+      if (F) { F.set((o.lt ? o.lt[0] + (o.lf[0] - o.lt[0]) * Math.exp(-u / o.lt[1]) : o.lf[0]) * (o.lm ? 1 + o.lm[1] * Math.sin(TAU * o.lm[0] * u + vp) : 1), o.lf[1]); F.lp(x, K); } let X = x; if (V) { y.fill(0); for (let k = 0; k < V.length; k++) V[k].bp(x, y, K, o.bp[k][2]); X = y; }
+      for (let j = 0; j < K; j++, i++) { if (i < a) e += up; else if (i < gate) e *= ks; if (i >= gate) e *= kr; const v = X[j] * e; L[at] += v * zl; R[at] += v * zr; if (++at >= N) { if (!wrap) return; at = 0; } } if (i > a && e < fl) break;
+    }
+  }
+  at(b, j = .012) { return Math.max(0, b * this.q + (this.r() - .5) * j); }
+  /* the players: beat, note, length in beats, loudness, place left to right */
+  pno(b, n, d, v = .5, p = 0) { n = note(n); const f = hz(n); this.tone(this.at(b, .02), { f: [f * .9971, f * (1.0029 + this.r() * .0015)], w: 'pno', a: .006, s: clamp(1.9 - (n - 48) * .024, .35, 2.4), d: d * this.q, r: .5, v: v * .34, p, lf: [Math.min(5200, f * 7), .7], lt: [Math.min(1500, f * 2.4), .35] }); }
+  ep(b, n, d, v = .5, p = 0) { n = note(n); const f = hz(n), t = this.at(b), L = d * this.q; this.tone(t, { f: [f * .998, f * 1.0035], a: .008, s: 1.5, d: L, r: .45, v: v * .3, p }); this.tone(t, { f: [f * 2, f * 3], g: [1, .45], a: .004, s: .28, d: L, r: .3, v: v * v * .22, p }); if (f * 7 < 9000) this.tone(t, { f: [f * 7], a: .002, s: .1, d: .05, r: .2, v: v * .045, p }); }
+  vib(b, n, d, v = .5, p = .2) { n = note(n); const f = hz(n), t = this.at(b); this.tone(t, { f: [f], a: .004, s: 1.3, d: d * this.q + .3, r: 1.2, v: v * .34, p, tr: [4.6, .32] }); this.tone(t, { f: [f * 4], a: .002, s: .22, d: .1, r: .5, v: v * .07, p }); }
+  box(b, n, v = .5, p = 0) { n = note(n); const t = this.at(b, .03), f = hz(n); for (const [m, a, k] of [[1, .30, .85], [2.76, .10, .3], [5.4, .04, .1], [.5, .05, .5]]) if (f * m < 9500) this.tone(t, { f: [f * m * (1 + (this.r() - .5) * .008)], a: .003, s: k, d: k * 4, r: .3, v: v * a, p }); }
+  str(b, n, d, v = .5, p = 0, a = .5, f1 = 1500) { n = note(n); const f = hz(n), L = d * this.q; this.tone(this.at(b, .03), { f: [f * .9942, f * 1.0006, f * 1.0064], w: 'saw', a: Math.min(a, Math.max(.01, L * .9)), d: L, r: Math.min(1.3, .25 + L), v: v * .15, p, vb: [5 + this.r(), .0036], lf: [f1, .7] }); }
+  cho(b, n, d, v = .5, p = 0, a = 1.2) { n = note(n); const f = hz(n); this.tone(this.at(b, .04), { f: [f * .9925, f * 1.007], w: 'saw', a, d: d * this.q, r: 1.9, v: v * .5, p, vb: [4.3 + this.r(), .006], bp: [[520, 5, 1], [980, 7, .55], [2500, 9, .16]] }); }
+  bas(b, n, d, v = .5) { n = note(n); const f = hz(n); this.tone(this.at(b), { f: [f, f], w: ['tri', 'sin'], a: .012, s: 1.6, d: d * this.q, r: .25, v: v * .42, p0: 1, lf: [620, .7] }); }
+  dro(b, n, d, v = .5, f1 = 260, p = 0) { n = note(n); const f = hz(n), L = d * this.q; this.tone(b * this.q, { f: [f * .9954, f * 1.004, f], w: ['saw', 'saw', 'sin'], a: Math.min(4, L * .4), d: L, r: 3.5, v: v * .3, p, lf: [f1, 1.2], lm: [.06 + this.r() * .06, .45] }); }
+  syn(b, n, d, v = .5, p = 0, f1 = 1400) { n = note(n); const f = hz(n); this.tone(this.at(b, .003), { f: [f * .9977, f * 1.0029], w: ['saw', 'sqr'], a: .004, s: .5, d: d * this.q, r: .1, v: v * .2, p, lf: [f1, 3.5], lt: [f1 * .22, .09] }); }
+  thd(b, v = .6, f = 52, dc = .22) { this.tone(this.at(b, .004), { f: [f], a: .003, s: dc, d: dc * 3, r: .2, v: v * .8, p0: 1, gl: u => 1 + 1.6 * Math.exp(-u / .03) }); }
+  met(b, f, v = .4, p = 0, dc = 1) { const t = this.at(b, .02);[1, 1.483, 2.09, 2.71, 3.76].forEach((m, i) => this.tone(t, { f: [f * m], a: .002, s: dc / (1 + i * .5), d: dc * 3, r: .5, v: v * .13 / (1 + i * .5), p })); }
+  nse(b, d, v = .3, f = 5000, q = .8, a = .004, p = 0) { const { N, L, R } = this, len = d * this.q, F = new Svf().set(f, q), pn = (p + 1) * Math.PI / 4, pl = Math.cos(pn) * F.k, pr = Math.sin(pn) * F.k, A = Math.max(1, Math.min(a, len) * SR | 0), g = Math.max(A, len * SR | 0), ks = a > .1 ? 1 : Math.exp(-1 / (Math.max(.012, len * .4) * SR)), kr = Math.exp(-1 / (.03 * SR + (a > .1 ? .25 * SR : 0))), up = v * .4 / A; let e = 0, o = this.r() * 65536 | 0, at = Math.max(0, this.at(b, .006) * SR | 0) % N, s1 = 0, s2 = 0; for (let i = 0; i < g + SR * 1.5; i++) { if (i < A) e += up; else if (i < g) e *= ks; if (i >= g) { e *= kr; if (e < 5e-5) break; } const w = NZ[o++ & 65535] - s2, y = F.A * s1 + F.C * w, z = s2 + F.C * s1 + F.D * w; s1 = 2 * y - s1; s2 = 2 * z - s2; L[at] += y * e * pl; R[at] += y * e * pr; if (++at >= N) { if (this.o.once) return; at = 0; } } }
+  /* the tape drags for a moment, then catches up */
+  sag(b, len, by) { this.sg.push([b * this.q, len * this.q, by]); }
+  /* 'a5/1.5 -/1 c4+e4/2' : notes and lengths, one after another from beat b */
+  line(w, b, s, v, ...x) { for (const k of s.split(/\s+/)) { const [n, d] = k.split('/'); if (n !== '-') for (const m of n.split('+')) if (w === 'box') this.box(b, m, v, ...x); else this[w](b, m, +d * (w === 'str' || w === 'cho' ? 1 : .96), v, ...x); b += +d; } return b; }
+  up(s, k) { return s.replace(/([a-g][#b]?)(\d)/g, (_, a, o) => a + (+o + k)); }
+  /* the room, the worn tape and the old speaker, in that order. Every step runs around the loop, so there is no seam here either */
+  finish() {
+    const { N, L, R, o } = this, wrap = !o.once, T = o.revT || 3, rv = o.rev || 0, wm = wrap ? Math.min(N, T * SR | 0) : 0, out = [];
+    for (const [ch, src, oth] of [[0, L, R], [1, R, L]]) {
+      const w = new Float32Array(N), y = new Float32Array(N); if (rv) {
+        for (const l0 of [569, 641, 709, 787, 859, 941]) { const l = l0 + ch * 17, b = new Float32Array(l), fb = Math.pow(10, -3 * l / (SR * T)); let p = 0, st = 0; for (let i = -wm; i < N; i++) { const j = i < 0 ? i + N : i, v = b[p]; st = v * .62 + st * .38; b[p] = src[j] * .75 + oth[j] * .25 + st * fb; if (++p >= l) p = 0; if (i >= 0) w[i] += v; } }
+        for (const l0 of [277, 171, 113]) { const l = l0 + ch * 11, b = new Float32Array(l); let p = 0; for (let i = wrap ? -4096 : 0; i < N; i++) { const j = i < 0 ? i + N : i, v = b[p], q = w[j]; b[p] = q + v * .5; if (i >= 0) w[i] = v - q; if (++p >= l) p = 0; } }
+        let a = 1e-9, c = 1e-9; for (let i = 0; i < N; i += 7) { a += src[i] * src[i]; c += w[i] * w[i]; } const g = rv * 1.15 * Math.sqrt(a / c), d = 1 - rv * .45; for (let i = 0; i < N; i++) w[i] = src[i] * d + w[i] * g;
+      } else w.set(src);
+      const sec = N / SR, r1 = Math.round(.53 * sec) / N, r2 = Math.round(6.1 * sec) / N, w1 = (o.wow || 0) * SR, w2 = w1 * .035, H = new Svf().set(o.hp || 40, .7), F = new Svf().set(o.lp || 6000, .62); const cl = 1 - Math.exp(-TAU * 170 / SR), lw = 1 - (o.low || .75); let h1 = 0, h2 = 0, l1 = 0, l2 = 0, z1 = 0, z2 = 0;
+      for (let i = wrap ? -3000 : 0; i < N; i++) {
+        const j = i < 0 ? i + N : i, t = j / SR; let dl = 2 + w1 * (1 + Math.sin(TAU * r1 * j)) + w2 * (1 + Math.sin(TAU * r2 * j)); for (const [s, n, by] of this.sg) if (t > s && t < s + n * 2.2) dl += SR * by * (t < s + n ? (t - s) / n : 1 - (t - s - n) / (n * 1.2)); let q = j - dl; if (q < 0) { if (wrap) q += N; else q = 0; } const k = q | 0, f = q - k, x = w[k] * (1 - f) + w[k + 1 < N ? k + 1 : wrap ? 0 : k] * f;
+        let v = x - h2, a = H.A * h1 + H.C * v, b = h2 + H.C * h1 + H.D * v; h1 = 2 * a - h1; h2 = 2 * b - h2; let hp = x - H.k * a - b; z1 += (hp - z1) * cl; z2 += (z1 - z2) * cl; hp -= z2 * lw; v = hp - l2; a = F.A * l1 + F.C * v; b = l2 + F.C * l1 + F.D * v; l1 = 2 * a - l1; l2 = 2 * b - l2; if (i >= 0) y[i] = b;
+      } out.push(y);
+    }
+    let e = 0, pk = 0; for (const y of out) { const c = 1 - Math.exp(-TAU * 260 / SR); let z = 0; for (let i = 0; i < N; i++) { z += (y[i] - z) * c; const v = y[i] - z; e += v * v; } } const g = .062 / Math.max(.0004, Math.sqrt(e / N / 2));
+    if (o.crack || o.hiss) { const F = new Svf().set(2600, .5), r = this.r; let c = 0, s1 = 0, s2 = 0, u = r() * 65536 | 0, u2 = r() * 65536 | 0; for (let i = 0; i < N; i++) { if (o.crack && r() < .0005) c = Math.pow(r(), 3) * (r() < .5 ? -1 : 1) * o.crack * .55; const w = c + NZ[u++ & 65535] * (o.hiss || 0) * .016 - s2, a = F.A * s1 + F.C * w, b = s2 + F.C * s1 + F.D * w; s1 = 2 * a - s1; s2 = 2 * b - s2; c *= .72; const h = NZ[u2++ & 65535] * (o.hiss || 0) * .0022; out[0][i] += (a + h) / g; out[1][i] += (a - h) / g; } }
+    for (const y of out) for (let i = 0; i < N; i++) { y[i] *= g; const v = Math.abs(y[i]); if (v > pk) pk = v; } if (!wrap) for (const y of out) for (let i = 0; i < SR; i++) y[N - 1 - i] *= i / SR; return { L: out[0], R: out[1], pk };
+  }
+}
+
+/* n: title, g: how loud it sits in the game */
+const TUNES = {
+  after: { n: 'After Hours', low: .6, bpm: 66, beats: 64, wow: .0034, lp: 3000, hp: 80, rev: .3, revT: 2.6, hiss: 1, crack: .25, g: .95, play(B) {
+    const C = ['a3 c4 e4', 'f3 a3 c4 e4', 'f3 a3 bb3 d4', 'e3 a3 bb3 d4', 'a3 c4 e4', 'g3 c4 e4|f#3 c4 e4', 'f3 bb3 d4', 'e3 bb3 c4 g4', 'a3 d4 f4', 'g3 bb3 db4 f4', 'g3 c4 e4', 'f#3 c4 eb4 a4', 'f3 a3 bb3 d4', 'e3 bb3 d4 g4', 'a3 e4 g4', 'f3 bb3 db4 gb4'], R = ['f2 c3', 'd2 a2', 'g2 d3', 'c2 g2', 'f2 c3', 'a2 d2', 'g2 d3', 'c2 g2', 'bb1 f2', 'bb1 g2', 'a1 e2', 'd2 a2', 'g2 d3', 'c2 g2', 'f2 c3', 'gb2 db3'];
+    C.forEach((s, i) => { const b = i * 4, h = s.split('|'), [lo, hi] = R[i].split(' '); B.bas(b, lo, 1.4, .55); B.bas(b + 1.5, hi, .5, .35); B.bas(b + 2, hi, 1.4, .5); B.bas(b + 3.5, lo, .5, .32); for (const [o, d, v] of [[0, 1.3, .42], [1.5, 1, .3], [3, .7, .28]]) for (const n of (h[o > 1.9 && h[1] ? 1 : 0]).split(' ')) B.ep(b + o, n, d, v, -.25); for (let k = 0; k < 8; k++) B.nse(b + k / 2, .18, k % 2 ? .10 : .055, 7000, .8, .004, .3); B.nse(b + 1, .3, .13, 2600, .7, .01, -.1); B.nse(b + 3, .3, .13, 2600, .7, .01, -.1); });
+    B.line('vib', 0, 'c5/1.5 e5/.5 a5/2 g5/1 f5/.5 e5/.5 c5/2 d5/1.5 f5/.5 a5/1 g5/1 e5/3 -/1 c5/1.5 e5/.5 g5/2 e5/1 g5/1 f#5/1 a5/1 bb5/1.5 a5/.5 f5/1 d5/1 e5/2 c5/1 -/1 d5/1 f5/1 a5/2 db5/1 f5/1 g5/2 e5/1.5 g5/.5 c6/2 a5/1 eb5/1 c5/2 bb4/1 d5/1 f5/1 a5/1 g5/2 e5/1 d5/1 c5/3 -/1 f5/1 db5/1 bb4/2', .5);
+  } },
+  vacancy: { n: 'Vacancy', low: .6, bpm: 54, beats: 48, wow: .0026, lp: 2600, hp: 60, rev: .55, revT: 4.5, hiss: .8, crack: .2, g: .9, play(B) {
+    ['a2 e3 b3 c4', 'f2 c3 e3 a3', 'c3 g3 b3 e4', 'e2 b2 g3 d4', 'd3 a3 c4 e4', 'a2 e3 a3 c4', 'bb2 f3 a3 d4', 'e2 b2 g#3 d4'].forEach((s, i) => s.split(' ').forEach((n, k) => { if (k) B.str(i * 6, n, 6.2, .42, (k - 2) * .4, 1.6, 1100); else B.bas(i * 6, n, 5, .4); }));
+    B.line('pno', 0, '-/1 e5/2 b4/1 c5/2 -/1 a4/1 e5/3 g5/1 -/1 g5/2 f#5/.5 g5/.5 b4/2 -/1 d5/2 b4/3 -/1 f5/1 e5/2 a4/2 -/1 c5/1 e5/3 -/1 -/1 d5/1 f5/1 a5/3 g#5/4 -/2', .5, .15);
+  } },
+  yellow: { n: 'Yellow Rooms', bpm: 69, beats: 72, wow: .005, lp: 2100, hp: 210, rev: .5, revT: 3.6, hiss: 1.4, crack: 1, g: .85, play(B) {
+    const C = 'eb2 g3 bb3 eb4|g2 g3 bb3 d4|ab2 ab3 c4 eb4|ab2 ab3 b3 eb4|bb2 g3 bb3 eb4|c2 g3 bb3 e4|f2 ab3 c4 eb4|bb1 ab3 bb3 d4|c2 g3 c4 eb4|g2 f3 b3 d4|ab2 ab3 c4 eb4|eb2 g3 bb3 eb4|f2 ab3 c4 f4|ab2 f3 b3 eb4|bb2 f3 ab3 d4|bb1 f3 ab3 d4|eb2 g3 bb3 eb4|g2 g3 bb3 d4|ab2 ab3 c4 eb4|ab2 ab3 b3 eb4|bb2 g3 bb3 eb4|bb1 f3 ab3 d4|eb2 g3 bb3 eb4|eb2 g3 bb3 db4'.split('|');
+    C.forEach((s, i) => { const [r, ...h] = s.split(' '), b = i * 3; B.pno(b, r, 1.6, .75, -.2); for (const k of [1, 2]) h.forEach(n => B.pno(b + k + .03, n, .55, k === 1 ? .34 : .28, -.1)); });
+    const M = 'g4/2 bb4/1 d5/2 bb4/1 c5/2 eb5/1 b4/2 eb5/1 bb4/2 g4/1 e4/1 g4/1 bb4/1 ab4/2 f4/1 d4/3 eb5/2 d5/.5 c5/.5 b4/2 g4/1 c5/2 ab4/1 bb4/2 g4/1 ab4/1 c5/1 f5/1 eb5/2 b4/1 d5/3 bb4/1 c5/1 d5/1 eb5/2 g5/1 f5/2 d5/1 eb5/2 c5/1 b4/2 ab4/1 g4/2 bb4/1 ab4/1 f4/1 d4/1 eb4/3 -/3'; B.line('str', 0, M, .95, .2, .12, 2400); B.line('str', .04, B.up(M, -1), .4, -.35, .2, 1400); B.line('vib', 48, 'eb6/2 g6/1 f6/2 d6/1 eb6/2 c6/1 b5/2 ab5/1 g5/2 bb5/1 ab5/1 f5/1 d5/1 eb5/3 -/3', .16, .4);
+  } },
+  carpet: { n: 'Damp Carpet', low: .4, bpm: 60, beats: 60, wow: .0042, lp: 2400, hp: 35, rev: .7, revT: 6, hiss: 1, crack: .15, g: .85, play(B) {
+    [['a1', 0, 17], ['e2', 0, 17], ['f1', 15, 17], ['c2', 15, 17], ['d1', 30, 17], ['a1', 30, 17], ['e1', 45, 15.5], ['b1', 45, 15.5]].forEach(([n, b, d], i) => B.dro(b, n, d, .36, 320, i % 2 ? .4 : -.4)); [['a3', 'c4', 'e4'], ['f3', 'a3', 'c4'], ['d3', 'f3', 'a3'], ['e3', 'g#3', 'b3']].forEach((h, i) => h.forEach((n, k) => B.cho(i * 15 + k * .5, n, 13, .3, (k - 1) * .6, 4)));
+    for (const [b, n, v] of [[2, 'e5', .5], [5, 'c5', .4], [9, 'b4', .45], [14, 'e5', .4], [16, 'f5', .5], [21, 'c5', .4], [25, 'e5', .3], [27, 'a4', .5], [32, 'a5', .4], [34, 'f5', .45], [39, 'd5', .5], [42, 'd#5', .28], [46, 'g#4', .5], [50, 'b4', .45], [53, 'd5', .4], [56, 'c5', .35]]) { B.pno(b, n, 5, v * 1.2, .25); B.pno(b + .09, note(n) - 12, 5, v * .45, -.25); }
+  } },
+  bay: { n: 'Loading Bay', low: .32, bpm: 56, beats: 64, wow: .0014, lp: 3000, hp: 30, rev: .6, revT: 6, hiss: .6, g: .8, play(B) {
+    for (let i = 0; i < 4; i++) { B.dro(i * 16, i === 3 ? 'c#1' : 'd1', 17, .36, 300, -.2); B.dro(i * 16, 'a1', 17, .3, 420, .3); B.dro(i * 16 + 8, i % 2 ? 'g#2' : 'f2', 9, .2, 700, 0); }
+    const M = ['d3/3 f3/1 e3/4', 'd3/3 a2/1 bb2/4', 'd3/3 f3/1 g3/4', 'f3/2 e3/2 c#3/4']; for (let k = 0; k < 2; k++) M.forEach((s, i) => { const b = k * 32 + i * 8; B.line('pno', b, s, .6, -.1); B.line('pno', b, B.up(s, -1), .55, -.2); if (k) B.line('pno', b + .06, B.up(s, 2), .2, .5); });
+    for (let b = 0; b < 64; b += 8) { B.thd(b, .55, 38, .5); B.thd(b + 4.5, .28, 38, .4); } [[6, 210, .3], [21, 163, .35], [29, 260, .22], [43, 188, .32], [58, 141, .4]].forEach(([b, f, v], i) => B.met(b, f, v, i % 2 ? .7 : -.7, 1.6)); B.str(40, 'd5', 8, .22, .4, 3, 1800); B.str(41, 'eb5', 7, .2, -.4, 3, 1800); B.str(56, 'c#5', 7, .24, .3, 3, 1800); B.str(57, 'd5', 6, .2, -.3, 3, 1800);
+  } },
+  sodium: { n: 'Sodium Lights', low: .55, bpm: 62, beats: 64, wow: .003, lp: 3200, hp: 45, rev: .5, revT: 4, hiss: .8, g: .75, play(B) {
+    ['c#3 g#3 b3 e4 d#5', 'a2 e3 g#3 c#4 b4', 'f#2 c#3 a3 e4 g#4', 'g#2 d#3 f#3 c4 e4', 'c#3 g#3 b3 e4 g#5', 'e2 b2 g#3 d#4 f#4', 'f#2 c#3 a3 e4 a4', 'g#2 d#3 a3 c4 f#4'].forEach((s, i) => { const h = s.split(' '), b = i * 8; [0, 1, 2, 3, 4, 3, 2, 1, 0, 1, 2, 3, 4, 3, 2, 3].forEach((k, j) => B.ep(b + j / 2, h[k], 1.4, k === 4 ? .5 : .34, (k - 2) * .28)); B.bas(b, note(h[0]) - (i === 5 ? 0 : 12), 6, .42); B.str(b, h[2], 8.3, .3, -.4, 2, 900); B.str(b, h[3], 8.3, .28, .4, 2, 900); });
+    B.line('vib', 32, '-/2 g#5/3 e5/3 -/2 d#5/3 b4/3 -/2 c#5/2 e5/4 -/2 d#5/2 c5/4', .3, .3);
+  } },
+  boiler: { n: 'Boiler Room', low: .28, bpm: 76, beats: 64, wow: .001, lp: 2800, hp: 30, rev: .4, revT: 3.4, hiss: .5, g: .75, play(B) {
+    for (let b = 0; b < 64; b += 4) { B.thd(b, .7, 44, .3); B.thd(b + .75, .34, 44, .2); B.thd(b + 2.5, .5, 40, .28); B.met(b + 1, 330, .5, .5, .22); B.met(b + 3, 294, .6, -.5, .25); if (b % 8 === 4) B.met(b + 3.5, 420, .35, .6, .15); for (let k = 0; k < 4; k++) B.nse(b + k + .5, .12, .09, 5200, 1.2, .003, .4); }
+    for (let i = 0; i < 4; i++) { B.dro(i * 16, 'e1', 17, .34, 380, -.3); B.dro(i * 16, i % 2 ? 'f2' : 'b1', 17, .24, 600, .3); B.cho(i * 16 + 4, i % 2 ? 'f3' : 'e3', 10, .3, i % 2 ? .5 : -.5, 3); B.nse(i * 16 + 12, 4, .16, 1500, .9, 2.6, i % 2 ? .6 : -.6); }
+    const L = 'e2/1.5 e2/.5 -/1 f2/1 e2/1.5 g2/.5 f2/2'; for (let b = 0; b < 64; b += 8) B.line('bas', b, L, .55); [['b3', 32, 16, .3], ['c4', 36, 12, .28], ['e4', 40, 8, .26], ['f4', 44, 4.5, .3]].forEach(([n, b, d, v], i) => B.str(b, n, d, v, (i - 1.5) * .4, 2.5, 1900)); B.line('pno', 48, 'e5/1 f5/3 b4/1 c5/3 e5/1 f5/1 b5/2 a#5/4', .3, .3);
+  } },
+  pressure: { n: 'Pressure', low: .5, bpm: 60, beats: 48, wow: 0, lp: 2600, hp: 28, rev: .45, revT: 5, hiss: .5, g: .7, play(B) {
+    /* a chord that always climbs and never arrives */
+    const S = B.o.beats * B.q, D = S + .5, lv = f => Math.exp(-Math.pow(Math.log2(f / 230) / 1.35, 2)); for (const [m, z, p] of [[1, .15, -.3], [1.498, .1, .3], [1.06, .07, 0]]) for (let k = 0; k < 7; k++) { const f = 27.5 * m * Math.pow(2, k); B.tone(0, { f: [f], w: 'tri', a: .5, d: S, r: .5, v: z, p, gl: u => Math.pow(2, u / S), ev: u => lv(f * Math.pow(2, u / S)) }); }
+    for (let b = 0; b < 48; b += 2) { B.thd(b, b % 8 ? .42 : .6, 40, .3); B.thd(b + .32, .24, 40, .2); } for (let i = 0; i < 4; i++) { B.cho(i * 12, ['a2', 'bb2', 'a2', 'g#2'][i], 11, .36, i % 2 ? .4 : -.4, 3); B.met(i * 12 + 7, [196, 233, 174, 220][i], .3, i % 2 ? -.7 : .7, 1.8); }
+  } },
+  station: { n: 'Substation', low: .5, bpm: 98, beats: 96, wow: .0008, lp: 3400, hp: 35, rev: .32, revT: 2.8, hiss: .5, g: .7, play(B) {
+    const P = { b: 'b1 b2 f#2 b2 b1 b2 g2 f#2', g: 'g1 g2 d2 g2 g1 g2 eb2 d2', e: 'e1 e2 b1 e2 e1 e2 c2 b1', f: 'f#1 f#2 c#2 f#2 f#1 f#2 g2 a#2' }, S = 'bbbbbbbbggeebbffbbbbggff'; [...S].forEach((k, i) => { const b = i * 4; P[k].split(' ').forEach((n, j) => { B.syn(b + j / 2, n, .4, j % 4 ? .46 : .6, j % 2 ? .25 : -.25, 700 + 900 * smooth(0, 14, i) - (i > 19 ? 300 : 0)); if (i > 7) B.syn(b + j / 2 + .25, note(n) + 12, .2, .16, j % 2 ? -.6 : .6, 1500); }); if (i > 3) { B.thd(b, .5, 48, .18); B.thd(b + 2, .42, 48, .16); for (let j = 0; j < 4; j++) B.nse(b + j + .5, .1, .09, 7000, 1, .002, .3); } });
+    B.line('str', 16, 'b3/8 c4/4 a#3/4 b3/8 d4/4 e4/4 d4/8 c#4/8 f#4/8 e4/4 d4/4 c#4/7', .5, 0, .8, 1500); B.line('str', 48, 'f#4/8 bb4/8 b4/8 g4/8 a#4/7', .26, .4, 1, 2000);
+  } },
+  fuse: { n: 'Blown Fuse', low: .4, bpm: 60, beats: 56, wow: .002, lp: 2800, hp: 35, rev: .55, revT: 5, hiss: 1.2, crack: .5, g: .75, play(B) {
+    [['b2', 'f#3', 'b3', 'd4'], ['g2', 'd3', 'b3', 'd4'], ['d3', 'a3', 'd4', 'f#4'], ['f#2', 'c#3', 'a#3', 'e4'], ['b2', 'f#3', 'b3', 'd4'], ['e2', 'b2', 'g3', 'c4'], ['f#2', 'c#3', 'a#3', 'e4']].forEach((h, i) => { const b = i * 8; h.forEach((n, k) => { B.cho(b, n, 4.6, .42, (k - 1.5) * .4, .8); /* the sound catches, like a bad contact */ for (let j = 0; j < 7; j++) if (B.r() < .75) B.str(b + 5 + j * .25, n, .1, .55 - j * .05, (k - 1.5) * .3, .01, 2200); }); B.dro(b, note(h[0]) - 12, 8.4, .4, 160, 0); B.nse(b + 5, .06, .5, 3500, .6, .001, .3); B.nse(b + 5.6, .05, .35, 5000, .6, .001, -.3); });
+    for (const [b, n] of [[2, 'f#5'], [3, 'd5'], [10, 'b4'], [11.5, 'd5'], [18, 'a5'], [19, 'f#5'], [26, 'e5'], [27, 'c#5'], [34, 'f#5'], [35, 'd5'], [36, 'b4'], [42, 'g5'], [43, 'e5'], [50, 'e5'], [51, 'c#5'], [52, 'a#4']]) B.box(b, n, .34, b % 4 ? .4 : -.4);
+  } },
+  hold: { n: 'Please Hold', bpm: 90, beats: 96, wow: .0045, lp: 2500, hp: 260, rev: .22, revT: 1.8, hiss: 1.6, crack: .3, g: .7, play(B) {
+    /* cheerful, and slowly less so */
+    const C = 'c3 e3 b3 e4|a2 g3 c4 e4|d3 f3 c4 f4|g2 f3 b3 d4|e3 g3 b3 d4|a2 g3 c#4 e4|d3 f3 a3 c4;g2 f3 b3 d4|c3 e3 a3 d4|f2 a3 c4 e4|f2 ab3 c4 d4|e3 g3 b3 d4|eb3 f#3 a3 c4|d3 f3 a3 c4|g2 f3 b3 d4|c3 e3 b3 d4|db3 f3 ab3 c4'.split('|'), all = [...C, ...C.slice(0, 7), 'db3 f3 a3 e4'];
+    all.forEach((s, i) => { const b = i * 4, h = s.split(';'), a = h[0].split(' '), z = (h[1] || h[0]).split(' '); B.bas(b, a[0], 1.4, .5); B.bas(b + 2, h[1] ? z[0] : note(a[0]) + 7, 1.4, .42); for (const [o, d, v, k] of [[.5, .5, .3, a], [1.5, .9, .34, a], [2.5, .5, .3, z], [3, .8, .3, z]]) for (const n of k.slice(1)) B.ep(b + o, n, d, v, -.2); for (let k = 0; k < 8; k++) B.nse(b + k / 2, .12, k % 2 ? .1 : .05, 4200, .8, .003, .3); });
+    const M = 'e5/1 g5/1 b5/1 g5/1 a5/1.5 g5/.5 e5/2 f5/1 a5/1 c6/1 a5/1 b5/2 g5/2 g5/1 b5/1 d6/1 b5/1 c#6/1.5 b5/.5 a5/2 f5/1 a5/1 g5/1 f5/1 e5/4', D = 'a5/2 c6/1 a5/1 ab5/2 f5/1 d5/1 g5/2 e5/2 f#5/1 a5/1 c6/2 a5/1 f5/1 d5/2 b4/1 d5/1 f5/2 e5/3 -/1 f5/1 ab5/1 b5/2'; B.line('vib', 0, M, .5); B.line('vib', 32, D, .5); /* the last verse is missing notes, and one player is flat */ let b = 64; for (const k of M.split(' ')) { const [n, d] = k.split('/'); if (B.r() < .72) B.vib(b, note(n) - (B.r() < .3 ? .45 : 0), +d, .46); b += +d; } B.sag(29, 1.5, .11); B.sag(61, 2, .2); B.sag(78, 1.2, .12); B.sag(90, 2.4, .3); B.str(80, 'c3', 15, .4, 0, 5, 700); B.str(82, 'f#3', 13, .4, 0, 5, 900);
+  } },
+  overtime: { n: 'Unpaid Overtime', bpm: 58, beats: 48, wow: .003, lp: 2700, hp: 45, rev: .45, revT: 3.6, hiss: .8, crack: .2, g: .8, play(B) {
+    ['g2 d3 bb3', 'eb2 bb2 g3', 'c3 g3 eb4', 'd2 a2 f#3', 'g2 d3 bb3', 'eb2 bb2 g3', 'ab2 eb3 c4', 'd2 a2 f#3', 'bb2 d3 g3', 'eb2 bb2 g3', 'c3 eb3 a3', 'd2 a2 c4'].forEach((s, i) => { const h = s.split(' '), b = i * 4;[0, 1, 2, 1].forEach((k, j) => B.pno(b + j, h[k], 1.8, j ? .32 : .5, -.25)); B.str(b, h[2], 4.2, .2, .4, 1.4, 1000); B.str(b, note(h[1]) + 12, 4.2, .18, -.4, 1.4, 1000); });
+    B.line('pno', 0, 'd5/3 c5/1 bb4/3 g4/1 c5/2 eb5/2 d5/4 g5/3 f5/1 eb5/3 bb4/1 c5/2 ab4/2 a4/2 f#4/2 bb4/3 d5/1 g4/3 bb4/1 a4/1 c5/1 eb5/2 d5/4', .62, .2); /* someone is still typing */ for (let b = 1; b < 47; b += 2.5 + B.r() * 3) { let t = b; for (let k = 0, n = 2 + B.r() * 6; k < n; k++) { B.nse(t, .03, .16 + B.r() * .1, 3200, 2.5, .001, .65); t += .13 + B.r() * .14; } }
+  } },
+  lullaby: { n: 'Nobody Is Asleep', bpm: 50, beats: 48, wow: .007, lp: 3600, hp: 120, rev: .55, revT: 4.5, hiss: .8, crack: .4, g: .9, play(B) {
+    B.line('box', 0, 'g5/1 eb5/1 c5/1 g5/1 eb5/1 c5/1 ab5/1 f5/1 c5/1 g5/3 g5/1 eb5/1 c5/1 b5/1 g5/1 d5/1 c6/2 b5/1 g5/3 f5/1 ab5/1 c6/1 eb5/1 g5/1 c6/1 d5/1 f5/1 b5/1 c6/3 f5/1 eb5/1 d5/1 eb5/1 d5/1 c5/1 b4/2 d5/1 c5/3', .7, .1); const L = ['c4', 'c4', 'f4', 'eb4', 'c4', 'g4', 'ab4', 'g4', 'f4', 'c4', 'g4', 'c4', 'ab4', 'c4', 'g4', 'c4']; L.forEach((n, i) => B.box(i * 3, n, .5, -.3)); for (let i = 0; i < 3; i++) { B.cho(i * 16, ['c3', 'f3', 'g3'][i], 15, .26, -.4, 4); B.cho(i * 16 + 1, ['db4', 'b3', 'ab3'][i], 13, .14, .5, 5); }
+  } },
+  chase: { n: 'It Saw You', low: .5, bpm: 146, beats: 64, wow: 0, lp: 4200, hp: 32, rev: .2, revT: 1.6, g: 1, play(B) {
+    for (let b = 0; b < 64; b++) { const k = b % 8; B.thd(b, k % 2 ? .6 : .85, 50, .16); B.thd(b + .5, .4, 62, .12); if (k === 3 || k === 7) { B.thd(b + .25, .4, 70, .1); B.thd(b + .75, .45, 78, .1); } B.nse(b + .5, .1, .16, 6500, .9, .002, .3); if (k === 4) B.nse(b, .5, .4, 1700, .6, .002, -.1); }
+    const L = 'c2 c2 c3 c2 db2 c2 c3 c2 c2 c2 eb2 c2 gb2 f2 db2 c2'.split(' '); for (let i = 0; i < 128; i++) B.syn(i / 2, note(L[i % 16]) + (i >= 64 && i < 96 ? 1 : i >= 96 ? 3 : 0), .42, i % 4 ? .5 : .75, i % 2 ? .2 : -.2, 900 + 700 * ((i % 64) / 64)); for (let b = 0; b < 64; b += 8) for (const [o, d] of [[0, .4], [1.5, .3], [3, .4], [6, 1.6]]) for (const n of ['c4', 'db4', 'gb4', 'g4']) B.str(b + o, note(n) + (b >= 32 ? 1 : 0) + (b >= 48 ? 2 : 0), d, .72, n === 'c4' ? -.5 : n === 'g4' ? .5 : 0, .02, 3000);
+    for (let i = 0; i < 16; i++) { B.str(32 + i * 2, 72 + i, 2.1, .16 + i * .014, .4, .1, 2600); B.str(32 + i * 2, 73 + i, 2.1, .16 + i * .014, -.4, .1, 2600); }
+  } },
+  out: { n: 'Way Out', bpm: 60, beats: 56, wow: .0022, lp: 3600, hp: 45, rev: .5, revT: 4, hiss: .7, crack: .15, g: .95, play(B) {
+    ['g2 d3 b3 d4', 'f#2 d3 a3 d4', 'e2 b2 g3 d4', 'c3 g3 b3 e4', 'b2 g3 b3 d4', 'a2 e3 g3 c4', 'd3 g3 a3 c4', 'g2 d3 b3 d4', 'e2 b2 g3 b3', 'c3 g3 c4 e4', 'g2 d3 b3 d4', 'a2 e3 g3 c4', 'c3 g3 c4 eb4', 'c3 g3 c4 eb4'].forEach((s, i) => { const h = s.split(' '), b = i * 4; h.forEach((n, k) => { B.pno(b + k * .5, n, 3.4 - k * .5, k ? .32 : .5, -.2); B.str(b, n, 4.2, i > 3 ? .3 : .14, (k - 1.5) * .4, 1.2, 1300); }); });
+    B.line('pno', 0, 'd5/2 g5/2 f#5/3 e5/1 d5/2 b4/2 e5/4 d5/2 g5/2 a5/3 g5/1 f#5/2 a5/2 g5/4 b5/2 a5/1 g5/1 e5/4 d5/1 e5/1 g5/2 a5/2 c6/2 g5/3 eb5/1 d5/4', .56, .2); B.line('box', 32, 'b5/2 a5/1 g5/1 e5/4 d5/1 e5/1 g5/2 a5/2 c6/2 g5/3 eb5/1 d5/4', .16, .5);
+  } },
+  kept: { n: 'It Kept You', low: .5, bpm: 50, beats: 12, once: 1, wow: .006, lp: 2200, hp: 32, rev: .6, revT: 5, crack: .4, g: 1, play(B) {
+    ['c4', 'eb4', 'gb4', 'a3'].forEach((n, k) => { B.cho(0, n, 3.6, .5, (k - 1.5) * .4, .5); B.cho(4, note(n) - 1, 3.6, .46, (k - 1.5) * .4, .5); B.cho(8, note(n) - 4, 3, .4, (k - 1.5) * .4, .6); }); B.dro(0, 'c1', 11, .6, 150); B.met(0, 98, .6, 0, 2.4); B.met(4, 92, .5, 0, 2.4); B.met(8, 78, .5, 0, 2.6); B.sag(8, 2, .5);
+  } }
+};
+return { TUNES, play(id) { const b = new Band(TUNES[id]); TUNES[id].play(b); return b.finish(); } };
+}
+const LAB = musicLab(rng), TUNES = LAB.TUNES;
+const LISTS = { menu: ['after', 'vacancy'], l0: ['yellow', 'carpet'], l1: ['bay', 'sodium'], l2: ['boiler', 'pressure'], l3: ['station', 'fuse'], l4: ['hold', 'overtime'], mad: ['lullaby'], end: ['out'], fail: ['kept'] }, SCN_G = { menu: .85, end: .9, fail: .9, mad: .75 };
+
+/* picks the piece for what is going on right now, and fades between them */
+const MUS = {
+  bus: null, cur: null, ch: null, sc: '', ix: {}, pick: null, wait: 0, busy: false, hot: 0, lt: 0, cache: new Map(),
+  wk: null, jn: 0, jobs: new Map(),
+  /* the worker is closed when it has nothing left to do, which gives its memory back */
+  work(id) {
+    return new Promise((ok, no) => {
+      const k = ++this.jn, here = () => setTimeout(() => { try { ok(LAB.play(id)); } catch (e) { no(e); } }, 0); try { if (!this.wk) { const w = this.wk = new Worker(URL.createObjectURL(new Blob(['const rng=' + rng + ';const LAB=(' + musicLab + ')(rng);onmessage=e=>{const [k,id]=e.data;let r;try{r=LAB.play(id)}catch(x){postMessage({k,err:String(x)});return}postMessage({k,r},[r.L.buffer,r.R.buffer])}'], { type: 'text/javascript' }))); w.onmessage = e => { const j = this.jobs.get(e.data.k); this.jobs.delete(e.data.k); if (!this.jobs.size) { w.terminate(); if (this.wk === w) this.wk = null; } if (j) { if (e.data.r) j.ok(e.data.r); else j.no(new Error(e.data.err)); } }; w.onerror = () => { if (this.wk === w) this.wk = null; const J = [...this.jobs.values()]; this.jobs.clear(); for (const j of J) j.here(); }; } this.jobs.set(k, { ok, no, here }); this.wk.postMessage([k, id]); } catch (e) { this.jobs.delete(k); here(); }
+    });
+  },
+  /* before the first tap there is no sound system yet, so the finished samples wait */
+  render(id) { return this.work(id).then(r => ({ r, b: null, N: r.L.length / SR, pk: r.pk })); },
+  buf(o) { if (!o.b) { const b = SND.ctx.createBuffer(2, o.r.L.length, SR); b.copyToChannel(o.r.L, 0); b.copyToChannel(o.r.R, 1); o.b = b; o.r = null; } return o.b; },
+  /* only a few finished pieces are kept, so phones do not run out of memory */
+  get(id) { let p = this.cache.get(id); if (p) { this.cache.delete(id); this.cache.set(id, p); return p; } p = this.render(id); p.catch(() => this.cache.delete(id)); this.cache.set(id, p); for (const k of [...this.cache.keys()]) { if (this.cache.size <= (IS_MOBILE ? 3 : 5)) break; if (k !== 'chase' && k !== id && !(this.cur && this.cur.id === k)) this.cache.delete(k); } return p; },
+  where() { if (!(OPT.mvol > 0)) return ''; if (G.loading) return 'l' + G.n; if (G.mode !== 'play') return G.won && !$('end').classList.contains('hide') ? 'end' : 'menu'; if (G.ph === 'fail') return 'fail'; if (G.ph === 'win') return ''; return !me.state && me.placed && me.san < (this.sc === 'mad' ? .45 : .22) ? 'mad' : 'l' + G.n; },
+  wire() { const c = SND.ctx; this.bus = c.createGain(); this.bus.gain.value = OPT.mvol; this.bus.connect(SND.out); },
+  put(id, r, loop) { const c = SND.ctx, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.buf(r); f.type = 'lowpass'; f.frequency.value = 9000; g.gain.value = 0; s.connect(f); f.connect(g); g.connect(this.bus); s.loop = loop; s.start(); s.onended = () => { g.disconnect(); }; return { id, s, f, g, el: 0, N: r.N, k: TUNES[id].g, once: !loop }; },
+  drop(p, k) { if (!p) return; const t = SND.ctx.currentTime; p.g.gain.cancelScheduledValues(t); p.g.gain.setTargetAtTime(0, t, k); try { p.s.stop(t + k * 6); } catch (e) { } },
+  async begin() { const sc = this.sc, L = LISTS[sc], id = this.pick || L[(this.ix[sc] | 0) % L.length]; this.busy = true; let r = null; try { r = await this.get(id); } catch (e) { } this.busy = false; if (sc !== this.sc || this.cur) return; if (!r) { this.wait = 1e9; return; } if (id !== (this.pick || L[(this.ix[sc] | 0) % L.length])) return; if (SND.ctx.state !== 'running') return; this.cur = this.put(id, r, !TUNES[id].once); this.say(); if (sc[0] === 'l') this.get('chase').catch(() => { }); },
+  next() { const A = Object.keys(TUNES), i = A.indexOf(this.cur ? this.cur.id : this.pick); this.pick = A[(i + 1) % A.length]; this.drop(this.cur, .3); this.cur = null; this.wait = .3; this.say(); },
+  say() { setT($('mNow'), !(OPT.mvol > 0) ? 'Music is off' : this.cur ? 'Playing: ' + TUNES[this.cur.id].n : this.pick ? 'Next: ' + TUNES[this.pick].n : 'Between songs'); },
+  tick() {
+    const c = SND.ctx; if (!c || c.state !== 'running' || !SND.out) return; if (!this.bus) this.wire(); const t = c.currentTime, dt = clamp(t - (this.lt || t), 0, 1); this.lt = t; const sc = this.where(), play = G.mode === 'play' && !G.loading;
+    if (sc !== this.sc) { const was = this.sc; this.sc = sc; this.pick = null; this.drop(this.cur, sc === 'fail' ? .25 : sc ? 1.1 : .8); this.cur = null; this.wait = sc === 'fail' || !was ? .2 : sc === 'menu' ? .8 : sc === 'mad' ? 1.5 : 2; this.say(); }
+    if (!this.cur && sc && !this.busy && (this.wait -= dt) <= 0) this.begin();
+    /* chased: the calm piece sinks and the loud one takes over */
+    const dg = play && !me.state && G.ph === 'play' && sc ? FX.danger : 0; this.hot = dg > .56 ? 1 : dg < .3 ? 0 : this.hot; if (this.hot && !this.ch && this.cache.has('chase')) { this.ch = { g: null }; const h = this.ch; this.get('chase').then(r => { if (this.ch !== h) return; if (!this.hot) { this.ch = null; return; } this.ch = this.put('chase', r, true); this.ch.s.playbackRate.value = [.94, 1, 1, 1.05, 1.1][G.n] || 1; }).catch(() => { this.ch = null; }); }
+    if (this.ch && this.ch.g) { const h = this.ch; if (this.hot) { h.cold = 0; h.g.gain.setTargetAtTime(h.k * lerp(.55, .95, smooth(.4, .9, dg)), t, .35); } else { h.g.gain.setTargetAtTime(0, t, 1.3); h.cold = (h.cold || 0) + dt; if (h.cold > 7) { this.drop(h, .2); this.ch = null; } } }
+    /* friends talking come first */
+    let talk = 0; for (const p of V.peers.values()) if (p.g > .06 && V.talking(p.id)) talk = 1; this.dk = lerp(this.dk === undefined ? 1 : this.dk, talk ? .4 : 1, talk ? .5 : .12); this.bus.gain.setTargetAtTime(OPT.mvol * this.dk, t, .1);
+    const p = this.cur; if (!p) return; let v = SCN_G[sc] || .78, rate = 1, lp = 9000;
+    if (play && sc !== 'fail') { const q = G.n === 0 && G.lvl ? glo[(me.x < G.lvl.W * .25 ? 0 : 1) + (me.z < G.lvl.H * .25 ? 0 : 2)] : 1, dead = G.n === 1 && S.bo === 2; /* the power goes, and takes the music with it */ if (dead) { v = 0; rate = .3; } else if (q < .3) { v *= .75; rate = .8; } if (me.san < .5) rate *= 1 - .08 * (1 - me.san * 2) + .03 * Math.sin(t * .9) * (1 - me.san * 2); if (this.hot) v *= .12; if (me.state) lp = 600; else if (me.hid >= 0) lp = 1100; }
+    p.s.playbackRate.setTargetAtTime(rate, t, rate < .5 ? .9 : .7); p.f.frequency.setTargetAtTime(lp, t, .3); p.g.gain.setTargetAtTime(v * p.k, t, p.el < 4 ? .9 : .5); p.el += dt * rate;
+    if (p.once) { if (p.el > p.N) { this.cur = null; this.wait = 1e9; this.say(); } } else if (p.el > p.N * 2 - 5 && (LISTS[sc].length > 1 || this.pick)) { this.drop(p, 2); this.cur = null; this.ix[sc] = (this.ix[sc] | 0) + (this.pick ? 0 : 1); this.wait = sc === 'menu' || this.pick ? 7 : 16 + Math.random() * 14; if (this.pick) { const A = Object.keys(TUNES); this.pick = A[(A.indexOf(p.id) + 1) % A.length]; } this.say(); }
+  },
+  vol() { if (this.bus) this.bus.gain.setTargetAtTime(OPT.mvol, SND.ctx.currentTime, .05); this.say(); }
 };
 
 /* ---------- multiplayer transport ----------
@@ -1244,15 +1438,25 @@ const V = {
   session(t) { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) { } },
 
   /* ----- my microphone ----- */
+  /* the chosen microphone, or whatever the device offers when that one is gone */
+  async open() { const base = { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, id = this.used = IO.mic(); if (id) try { return await navigator.mediaDevices.getUserMedia({ audio: { ...base, deviceId: { exact: id } } }); } catch (e) { if (!e || !/Overconstrained|NotFound/.test(e.name)) throw e; } return navigator.mediaDevices.getUserMedia({ audio: base }); },
+  why(e) { return e && e.name === 'NotFoundError' ? 'No microphone found on this device.' : e && e.name === 'NotAllowedError' ? 'The microphone is blocked. Allow it for this page in your browser settings, then try again.' : 'The microphone would not start. Another app may be using it.'; },
+  take(s) { this.mic = s; this.track = s.getAudioTracks()[0]; this.track.onended = () => { if (this.mic === s) { this.stop(); this.err = 'Your microphone was disconnected. Turn it on again to use another one.'; this.ui(); if (G.mode === 'play') toast(this.err, 4000); } }; if (SND.ctx) { this.ms = SND.ctx.createMediaStreamSource(s); this.an = SND.ctx.createAnalyser(); this.an.fftSize = 512; this.ms.connect(this.an); } },
+  /* another microphone was picked while this one is on. Muted stays muted */
+  async swap() {
+    if (!this.mic || this.busy) return; this.busy = true; this.err = ''; this.ui(); const old = this.mic; this.mic = this.track = null; old.getTracks().forEach(t => t.stop()); if (this.ms) try { this.ms.disconnect(); } catch (e) { } this.ms = this.an = null;
+    try { const s = await this.open(); if (!G.net) { s.getTracks().forEach(t => t.stop()); this.session('playback'); } else { s.getAudioTracks()[0].enabled = false; this.take(s); for (const p of this.peers.values()) this.give(p); } } catch (e) { this.session('playback'); this.err = this.why(e); for (const p of this.peers.values()) this.give(p); }
+    this.busy = false; this.live(); if (this.mic && this.used !== IO.mic()) this.swap();
+  },
   async start() {
     if (this.mic || this.busy || !G.net) return; if (!this.can()) { this.err = isSecureContext ? 'This browser has no voice chat.' : 'Voice chat needs the https link.'; this.ui(); if (G.mode === 'play') toast(this.err); return; }
-    this.busy = true; this.err = ''; this.ui(); SND.unlock(); this.session('play-and-record');
+    this.busy = true; this.err = ''; IO.stop(); this.ui(); SND.unlock(); this.session('play-and-record');
     try {
-      const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); if (!G.net) { s.getTracks().forEach(t => t.stop()); this.session('playback'); } else {
-        this.mic = s; this.track = s.getAudioTracks()[0]; this.muted = false; this.track.onended = () => { if (this.mic === s) this.stop(); }; OPT.mic = 1; saveOpt(); if (SND.ctx) { this.ms = SND.ctx.createMediaStreamSource(s); this.an = SND.ctx.createAnalyser(); this.an.fftSize = 512; this.ms.connect(this.an); }
+      const s = await this.open(); if (!G.net) { s.getTracks().forEach(t => t.stop()); this.session('playback'); } else {
+        this.take(s); this.muted = false; OPT.mic = 1; saveOpt(); IO.scan();
         for (const p of this.peers.values()) this.give(p); if (G.mode === 'play') toast(OPT.talk === 'ptt' ? 'Mic ready. Hold ' + (inp.touch ? 'the mic button' : 'V') + ' to talk' : 'Mic on. Friends near you can hear you');
       }
-    } catch (e) { this.session('playback'); OPT.mic = 0; saveOpt(); this.err = e && e.name === 'NotFoundError' ? 'No microphone found on this device.' : e && e.name === 'NotAllowedError' ? 'The microphone is blocked. Allow it for this page in your browser settings, then try again.' : 'The microphone would not start. Another app may be using it.'; if (G.mode === 'play') toast(this.err, 5000); }
+    } catch (e) { this.session('playback'); OPT.mic = 0; saveOpt(); this.err = this.why(e); if (G.mode === 'play') toast(this.err, 5000); }
     this.busy = false; this.live();
   },
   stop() { const s = this.mic; this.mic = this.track = null; if (s) s.getTracks().forEach(t => t.stop()); if (this.ms) try { this.ms.disconnect(); } catch (e) { } this.ms = this.an = null; for (const p of this.peers.values()) this.give(p); if (s) this.session('playback'); this.live(); },
@@ -1317,6 +1521,47 @@ const V = {
   talking(id) { const t = id === G.id ? (this.tx ? this.heard : 0) : (this.peers.get(id) || { heard: 0 }).heard; return !!t && performance.now() - t < 350; },
   broken(id) { const p = this.peers.get(id); return !!p && !p.up && p.tries > 2; },
   vol(v) { if (this.out) this.out.gain.setTargetAtTime(v, SND.ctx.currentTime, .05); }
+};
+
+/* ---------- which microphone, which headphones ----------
+   Browsers hide device names until the microphone was allowed once, and iPhones never let a page pick the output. */
+const IO = {
+  ins: [], outs: [], named: false, note: '', test: null, seen: false,
+  canIn() { return !!(navigator.mediaDevices && navigator.mediaDevices.enumerateDevices && navigator.mediaDevices.getUserMedia); },
+  canOut() { const A = window.AudioContext; return !!(A && 'setSinkId' in A.prototype); },
+  /* 'Microphone (HyperX Cloud II) (0951:1718)' reads better as 'HyperX Cloud II' on a narrow screen */
+  tidy(s) { s = (s || '').replace(/\s*\([0-9a-f]{4}:[0-9a-f]{4}\)$/i, ''); const m = /^([^()]+?)\s*\((.+)\)$/.exec(s); return !m ? s : /^microphone$/i.test(m[1]) ? m[2] : m[2] + ', ' + m[1].toLowerCase(); },
+  async scan() {
+    if (!this.canIn()) { this.ui(); return; } let d = []; try { d = await navigator.mediaDevices.enumerateDevices(); } catch (e) { }
+    const pick = k => d.filter(x => x.kind === k && x.deviceId && x.deviceId !== 'default' && x.deviceId !== 'communications'), nm = (x, i, w) => ({ id: x.deviceId, n: this.tidy(x.label) || w + ' ' + (i + 1) });
+    this.named = d.some(x => x.kind === 'audioinput' && x.label); this.ins = pick('audioinput').map((x, i) => nm(x, i, 'Microphone')); this.outs = pick('audiooutput').map((x, i) => nm(x, i, 'Speaker')); this.ui(); this.apply();
+  },
+  /* the saved choice, found again by name when the browser handed out new ids */
+  find(k) { const L = k === 'in' ? this.ins : this.outs, id = OPT[k + 'Id'], n = OPT[k + 'Nm']; return id ? L.find(x => x.id === id) || L.find(x => x.n === n) || null : null; },
+  mic() { const d = this.find('in'); return d ? d.id : this.named ? '' : OPT.inId; },
+  /* everything you hear, voices included, leaves through one place */
+  async apply() { const c = SND.ctx; if (!c || !this.canOut()) return; const d = this.find('out'), id = d ? d.id : ''; if ((this.sink || '') === id) return; this.sink = id; try { await c.setSinkId(id); if (this.sink === id) this.bad = 0; } catch (e) { if (this.sink === id) { this.sink = ''; this.bad = 1; if (id) c.setSinkId('').catch(() => { }); } } this.ui(); },
+  fill(e, L, k) { const cur = this.find(k), id = OPT[k + 'Id'], sig = JSON.stringify([L, id, cur && cur.id]); if (e.dataset.s === sig) return; e.dataset.s = sig; e.textContent = ''; const add = (v, t) => { const o = el('option', '', t); o.value = v; e.append(o); }; add('', k === 'in' ? 'Automatic' : 'Automatic, same as this device'); for (const x of L) add(x.id, x.n); if (id && !cur) add(id, (OPT[k + 'Nm'] || 'Saved choice') + (this.named ? ' (not connected)' : '')); e.value = cur ? cur.id : id || ''; },
+  ui() {
+    const I = $('sIn'), O = $('sOut'), out = this.canOut() && !(this.named && !this.outs.length); this.fill(I, this.ins, 'in'); this.fill(O, this.outs, 'out'); I.disabled = !this.canIn(); $('outR').classList.toggle('hide', !out); $('outN').classList.toggle('hide', out);
+    setT($('outN'), IS_MOBILE ? 'Headphones: this phone picks them itself. Connect them in its Bluetooth settings or plug them in, and the game plays through them.' : 'Headphones: this browser plays through whatever the computer uses. Chrome and Edge let you choose here.');
+    setT($('ioT'), this.test ? 'Stop test' : this.named ? 'Test mic' : 'Find my devices'); $('ioT').disabled = !this.canIn(); $('mtr').classList.toggle('on', !!this.test);
+    setT($('ioN'), this.note || (!this.canIn() ? 'Choosing a microphone needs the https link.' : this.bad ? 'Those headphones would not start, so sound plays the normal way.' : this.test ? 'Say something. The bar should move.' : this.named ? '' : 'Names show up after you allow the microphone once.'));
+  },
+  choose(k, id) { const x = (k === 'in' ? this.ins : this.outs).find(x => x.id === id); OPT[k + 'Id'] = id; if (x || !id) OPT[k + 'Nm'] = x ? x.n : ''; saveOpt(); this.note = ''; this.bad = 0; if (k === 'in') { V.swap(); if (this.test) { this.stop(); this.try(); } } else this.apply().then(() => this.beep()); this.ui(); },
+  beep() { SND.unlock(); setTimeout(() => SND.play('ding', { vol: .5, vary: 0 }), 120); },
+  /* listen to the chosen microphone for a few seconds. Nothing is kept or sent */
+  async try() {
+    if (this.test) return this.stop(); if (!this.canIn()) return; SND.unlock(); this.note = ''; const T = this.test = { s: null, an: null, own: !V.mic }; this.ui();
+    try {
+      if (T.own) { V.session('play-and-record'); T.s = await V.open(); if (this.test !== T) { T.s.getTracks().forEach(t => t.stop()); return; } T.src = SND.ctx.createMediaStreamSource(T.s); T.an = SND.ctx.createAnalyser(); T.an.fftSize = 512; T.src.connect(T.an); }
+      else if (!V.tx) { this.test = null; this.note = OPT.talk === 'ptt' ? 'Your mic is on. Hold to talk in the game to use it.' : 'You are muted. Unmute to test your mic.'; this.ui(); return; }
+      this.scan(); let pk = 0; const t0 = performance.now(); T.iv = setInterval(() => { const a = T.own ? T.an : V.an; if (!a || performance.now() - t0 > 8000) { if (this.test === T) { this.stop(); this.note = pk > .02 ? 'Your mic works.' : 'No sound from that mic. Pick another one, or check it is not muted.'; this.ui(); } return; } const l = V.level(a); pk = Math.max(pk, l); $('mtr').firstElementChild.style.width = Math.min(100, Math.sqrt(l) * 190) + '%'; }, 60);
+    } catch (e) { if (this.test === T) this.test = null; if (!V.mic) V.session('playback'); this.note = V.why(e); this.ui(); }
+  },
+  stop() { const T = this.test; if (!T) return; this.test = null; clearInterval(T.iv); if (T.src) T.src.disconnect(); if (T.s) T.s.getTracks().forEach(t => t.stop()); if (T.own && !V.mic) V.session('playback'); $('mtr').firstElementChild.style.width = '0'; this.ui(); },
+  open() { this.note = ''; this.scan(); },
+  init() { $('sIn').addEventListener('change', e => this.choose('in', e.target.value)); $('sOut').addEventListener('change', e => this.choose('out', e.target.value)); $('ioT').addEventListener('click', () => this.try()); $('ioS').addEventListener('click', () => this.beep()); if (this.canIn()) { try { navigator.mediaDevices.addEventListener('devicechange', () => this.scan()); } catch (e) { } } this.scan(); }
 };
 
 /* ---------- the host runs the rules, the timers and everything that hunts you ---------- */
@@ -1505,7 +1750,7 @@ async function loadLevel(n, seed, L) {
   { let b = 0; for (let i = 0; i < 64; i++) { const a = i / 64 * TAU, d = l.ray(l.spawn.x, l.spawn.z, Math.sin(a), -Math.cos(a), 40); if (d > b) { b = d; me.yaw = a; } } } Q.ema = 16; Q.t = 0;
   G.mode = 'play'; G.loading = false; hideAll(); $('hud').classList.remove('hide'); setTouch(inp.touch); startAmbience(); toHost({ k: 'ready', L }); card(l.def.tag, l.def.name, l.def.intro, 5200); SND.play('boom', { vol: .7 }); lockMouse(); wake();
 }
-const TIPS = ['Almond Water breaks a grab. Keep one on you.', 'Headphones on. You will hear it before you see it.', 'Stay together. Then, when you have to, do not.', 'Callouts: 1 to 6 on a keyboard, the speech button on a phone.', 'If your torch flickers, something is close.', 'The signal bars point you at the next objective.', 'Low sanity makes you see things. Some of them are real.', 'Not sure that is really your friend? Ask out loud. It never answers.', 'Voices fade with distance. If a friend goes quiet, they are too far away.'];
+const TIPS = ['Almond Water breaks a grab. Keep one on you.', 'Headphones on. You will hear it before you see it.', 'Stay together. Then, when you have to, do not.', 'Callouts: 1 to 6 on a keyboard, the speech button on a phone.', 'If your torch flickers, something is close.', 'The signal bars point you at the next objective.', 'Low sanity makes you see things. Some of them are real.', 'Not sure that is really your friend? Ask out loud. It never answers.', 'Voices fade with distance. If a friend goes quiet, they are too far away.', 'When the music changes, stop listening to it and run.'];
 
 /* ----- things that happened ----- */
 function onEvent(m) {
@@ -1587,7 +1832,7 @@ function steps(o, s, v) { const n = Math.floor(o.ph / Math.PI); if (n !== o.sn) 
 function lightsAndMood(dt) {
   const t = G.time; for (let i = 0; i < 4; i++) { const tg = S.g[i] === undefined ? 1 : S.g[i]; gl[i] += (tg - gl[i]) * Math.min(1, dt * (tg < gl[i] ? 14 : 5)); let v = gl[i]; const f = S.fl[i] || 0; if (f > 0) { const n = noise1(t * 13, i * 7 + 1) * .5 + .5, m = hash1(Math.floor(t * 21) + i * 91); v *= lerp(1, n > .55 ? 1 : m > .45 ? .55 : .06, f); } else v *= .985 + .015 * noise1(t * 30, i); if (G.n === 2 && i === 3) v *= .35 + .65 * Math.max(0, Math.sin(t * 5.2)); if (G.n === 4 && i === 3 && G.W && G.W.stage >= 3) v *= .4 + .6 * Math.max(0, Math.sin(t * 6)); if (G.n === 3 && i === 3) v *= .8 + .2 * noise1(t * 2.2, 5); glo[i] = v; }
   FX.glitch = Math.max(0, FX.glitch - dt * .9); FX.hurt = Math.max(0, FX.hurt - dt * .35); FX.shake = Math.max(0, FX.shake - dt * .8); FX.fade += (FX.fadeT - FX.fade) * Math.min(1, dt * (FX.fadeT ? 1.6 : 2.2)); if (FX.ph) { FX.ph.t -= dt; if (FX.ph.t <= 0) FX.ph = null; } const o = G.W && G.W.stage >= 3 ? 1 : 0; FX.gate += (o - FX.gate) * Math.min(1, dt * 1.5);
-  if (!AMB.base) return; const lvq = G.n === 0 ? glo[(me.x < G.lvl.W * .25 ? 0 : 1) + (me.z < G.lvl.H * .25 ? 0 : 2)] : 1; if (G.n === 0) { AMB.base.set(.02 + .21 * lvq); AMB.dark && AMB.dark.set(.7 * (1 - lvq)); } else if (AMB.hum) AMB.hum.set([0, .09, .05, .03, .09][G.n] * glo[0]); AMB.tens && AMB.tens.set(.42 * smooth(.35, 1, FX.danger), .3); AMB.pad && AMB.pad.set(.10 + .16 * (1 - me.san) + .1 * FX.danger); AMB.low && AMB.low.set(me.san < .45 ? .22 * (1 - me.san / .45) : 0, .6); AMB.br && AMB.br.set(me.state ? 0 : me.tired ? .5 : me.stam < .35 ? .28 : me.hid >= 0 ? .16 + FX.danger * .1 : FX.danger > .7 ? .2 : 0, .25); if (AMB.al) AMB.al.set(G.n === 2 ? (S.g[3] > .5 ? .10 : 0) : G.W && G.W.stage >= 3 ? .10 : 0);
+  if (!AMB.base) return; const lvq = G.n === 0 ? glo[(me.x < G.lvl.W * .25 ? 0 : 1) + (me.z < G.lvl.H * .25 ? 0 : 2)] : 1; if (G.n === 0) { AMB.base.set(.02 + .21 * lvq); AMB.dark && AMB.dark.set(.7 * (1 - lvq)); } else if (AMB.hum) AMB.hum.set([0, .09, .05, .03, .09][G.n] * glo[0]); AMB.tens && AMB.tens.set(.42 * smooth(.35, 1, FX.danger), .3); AMB.pad && AMB.pad.set((.10 + .16 * (1 - me.san) + .1 * FX.danger) * (MUS.cur ? .35 : 1), .8); AMB.low && AMB.low.set(me.san < .45 ? .22 * (1 - me.san / .45) : 0, .6); AMB.br && AMB.br.set(me.state ? 0 : me.tired ? .5 : me.stam < .35 ? .28 : me.hid >= 0 ? .16 + FX.danger * .1 : FX.danger > .7 ? .2 : 0, .25); if (AMB.al) AMB.al.set(G.n === 2 ? (S.g[3] > .5 ? .10 : 0) : G.W && G.W.stage >= 3 ? .10 : 0);
   FX.hb = (FX.hb || 0) - dt; if (FX.hb <= 0 && FX.danger > .2 && !me.state) { FX.hb = lerp(1.05, .42, FX.danger); SND.play('heart', { vol: .25 + .75 * FX.danger, vary: 0, wet: 0, rate: lerp(1, 1.35, FX.danger) }); }
 }
 
@@ -1743,8 +1988,8 @@ function toLobby() { clearPlay(); if (document.pointerLockElement) { G.quit = 1;
 function reset() { if (G.net) G.net.close(); $('lag').classList.add('hide'); Object.assign(G, { host: null, net: null, solo: false, joined: false, code: '', lock: false }); G.ro = new Map(); MUTE.clear(); V.close(); clearPlay(); }
 function clearPlay() { G.tok++; Object.assign(G, { W: null, L: -1, loading: false, paused: false, pt: 0 }); S.buf.length = 0; S.off = null; me.san = 1; me.water = 0; me.state = 0; me.placed = false; FX.js = null; closeOvQuiet(); SND.stopAll(.3); LOOPS.clear(); AMB = {}; others.clear(); ents.clear(); $('hud').classList.add('hide'); $('slit').classList.add('hide'); $('card').classList.remove('on'); $('wheel').classList.add('hide'); document.body.classList.remove('touch'); }
 async function menuScene() { G.mode = 'menu'; const l = getLevel(0, 90210); if (!l.meshes) await l.bake(); if (G.mode === 'play' || G.loading) return; gfx.setLevel(l); G.lvl = l; SND.lvl = null; let b = 0; for (let i = 0; i < 64; i++) { const a = i / 64 * TAU, d = l.ray(l.spawn.x, l.spawn.z, Math.sin(a), -Math.cos(a), 40); if (d > b) { b = d; me.yaw = a; } } G.mz = { x: l.spawn.x, z: l.spawn.z, yaw: me.yaw, d: b }; }
-function leaveGame(why, title) { const was = G.mode; reset(); if (document.pointerLockElement) { G.quit = 1; document.exitPointerLock(); setTimeout(() => G.quit = 0, 300); } G.n = 0; LC.k = ''; menuScene(); if (why && was === 'join') { G.mode = 'menu'; show('join'); $('jMsg').textContent = why; $('jGo').disabled = false; } else { show('menu'); if (why) { $('eT').textContent = title || 'Disconnected'; $('eP').textContent = why; show('end'); } } }
-function endGame(st) { reset(); if (document.pointerLockElement) { G.quit = 1; document.exitPointerLock(); setTimeout(() => G.quit = 0, 300); } menuScene(); const m = Math.floor(st.t / 60), s = Math.floor(st.t % 60); $('eT').textContent = 'You got out'; $('eP').textContent = `Out in ${m}m ${s}s. Grabbed without a bottle ${st.downs} time${st.downs === 1 ? '' : 's'}, started over ${st.retries} time${st.retries === 1 ? '' : 's'}. The stairwell door shuts behind you. Somewhere below, the lights start to hum again.`; show('end'); }
+function leaveGame(why, title) { const was = G.mode; G.won = 0; reset(); if (document.pointerLockElement) { G.quit = 1; document.exitPointerLock(); setTimeout(() => G.quit = 0, 300); } G.n = 0; LC.k = ''; menuScene(); if (why && was === 'join') { G.mode = 'menu'; show('join'); $('jMsg').textContent = why; $('jGo').disabled = false; } else { show('menu'); if (why) { $('eT').textContent = title || 'Disconnected'; $('eP').textContent = why; show('end'); } } }
+function endGame(st) { reset(); if (document.pointerLockElement) { G.quit = 1; document.exitPointerLock(); setTimeout(() => G.quit = 0, 300); } menuScene(); const m = Math.floor(st.t / 60), s = Math.floor(st.t % 60); $('eT').textContent = 'You got out'; $('eP').textContent = `Out in ${m}m ${s}s. Grabbed without a bottle ${st.downs} time${st.downs === 1 ? '' : 's'}, started over ${st.retries} time${st.retries === 1 ? '' : 's'}. The stairwell door shuts behind you. Somewhere below, the lights start to hum again.`; G.won = 1; show('end'); }
 function relayNote() { if (!G.net || !$('lnet')) return; $('lnet').textContent = G.net.ready ? 'Online. Keep this open while friends join.' : 'Connecting...'; }
 function hostGame() {
   goFull(); SND.unlock(); const name = myName(); G.code = rid(5); G.id = 'HOST'; G.host = new Host(hostSend); G.net = new Net(G.code, true, 'HOST', { up() { }, relay: relayNote, msg(id, m, l) { const h = G.host; if (!h) return; if (m.k === 'join') { l.us = -1; const net = G.net, no = why => { net.send(id, { k: 'deny', why }); setTimeout(() => { if (!h.pl.has(id)) net.drop(id); }, 1500); }, dev = String(m.d || '').slice(0, 24); if (m.v !== VERSION) return no('The host has a different version of the game. Everyone should close it and open the link again.'); const ref = h.refuse(id, dev); if (ref) return no(ref); const isNew = !h.pl.has(id); if (!h.join(id, String(m.name || 'Friend').slice(0, 14), dev)) return no('That room is full.'); if (!l.p2p && (isNew || !l.pc)) l.offer(); if (isNew && G.mode !== 'play') SND.play('radio', { vol: .5 }); if (isNew && G.mode === 'play') feedText(String(m.name).slice(0, 14) + ' joined'); } else h.msg(id, m); }, lost(id) { if (G.host) G.host.leave(id); } });
@@ -1759,8 +2004,8 @@ function invite(e) { const B = e.currentTarget, web = /^https?:/.test(location.p
 function copyOld(s, done) { const a = document.createElement('textarea'); a.value = s; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); try { document.execCommand('copy'); done(); } catch (e) { } a.remove(); }
 function setupMenus() {
   const on = (id, f) => $(id).addEventListener('click', f); $('nm').value = OPT.name; on('mHost', hostGame); on('mSolo', () => soloGame(0)); on('mJoin', () => { backTo = 'menu'; $('jMsg').textContent = ''; $('jGo').disabled = false; show('join'); }); on('jGo', () => joinGame($('jcode').value)); $('jcode').addEventListener('input', e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); });
-  on('mHelp', () => { backTo = 'menu'; show('help'); }); on('mSet', () => { backTo = 'menu'; show('sets'); }); on('mInst', () => { backTo = 'menu'; show('inst'); }); on('pHelp', () => { backTo = 'pause'; show('help'); }); on('pSet', () => { backTo = 'pause'; show('sets'); }); on('pGo', resume); on('pQuit', () => { if (G.net) { if (G.host) G.net.all({ k: 'gone' }); else G.net.send('HOST', { k: 'bye' }); } leaveGame(); }); on('eBack', () => show('menu')); on('lLeave', () => { if (G.net) { if (G.host) G.net.all({ k: 'gone' }); else G.net.send('HOST', { k: 'bye' }); } leaveGame(); }); on('lStart', () => { if (G.host) { goFull(); G.host.start(+$('lvl').value); } }); on('lShare', invite); on('ptInv', invite); on('lMic', () => V.menuBtn()); on('ptMic', () => V.menuBtn()); setInterval(() => V.tick(), 90); on('pParty', () => openParty('pause')); on('lParty', () => openParty('lob')); on('ptLock', () => { if (G.host) G.host.setLock(!G.host.lock); }); on('ptUn', () => { if (G.host) { G.host.ban.clear(); drawParty(); } }); sure($('ptRe'), () => { if (G.host && G.mode === 'play') G.host.start(G.host.n); }); sure($('ptLob'), () => { if (G.host && G.mode === 'play') G.host.lobby(); }); setInterval(() => { if (partyOpen()) partyTick(); }, 400); on('sFull', fullscreen); for (const b of document.querySelectorAll('[data-back]')) b.addEventListener('click', () => { if (G.mode === 'join') { reset(); menuScene(); } show(backTo); });
-  LV.forEach((l, i) => { const o = el('option', '', l.tag.replace('LEVEL', 'Level') + ': ' + l.name.toLowerCase().replace(/^./, c => c.toUpperCase())); o.value = i; $('lvl').append(o); }); const bind = (id, k, f) => { const e = $(id); e.value = OPT[k]; e.addEventListener('input', () => { OPT[k] = e.tagName === 'SELECT' ? e.value : +e.value; saveOpt(); f && f(); }); }; bind('sSens', 'sens'); bind('sVol', 'vol', () => SND.vol(OPT.vol)); bind('sVv', 'vvol', () => V.vol(OPT.vvol)); bind('sMic', 'talk', () => { V.ptt = V.muted = false; V.live(); }); bind('sBri', 'bright'); bind('sShk', 'shake'); bind('sQ', 'quality', quality); if (IS_IOS && !/iPad/.test(UA)) $('sFull').classList.add('hide');
+  on('mHelp', () => { backTo = 'menu'; show('help'); }); on('mSet', () => { backTo = 'menu'; show('sets'); IO.open(); MUS.say(); }); on('mInst', () => { backTo = 'menu'; show('inst'); }); on('pHelp', () => { backTo = 'pause'; show('help'); }); on('pSet', () => { backTo = 'pause'; show('sets'); IO.open(); MUS.say(); }); on('mNext', () => { SND.unlock(); MUS.next(); }); IO.init(); setInterval(() => MUS.tick(), 200); on('pGo', resume); on('pQuit', () => { if (G.net) { if (G.host) G.net.all({ k: 'gone' }); else G.net.send('HOST', { k: 'bye' }); } leaveGame(); }); on('eBack', () => show('menu')); on('lLeave', () => { if (G.net) { if (G.host) G.net.all({ k: 'gone' }); else G.net.send('HOST', { k: 'bye' }); } leaveGame(); }); on('lStart', () => { if (G.host) { goFull(); G.host.start(+$('lvl').value); } }); on('lShare', invite); on('ptInv', invite); on('lMic', () => V.menuBtn()); on('ptMic', () => V.menuBtn()); setInterval(() => V.tick(), 90); on('pParty', () => openParty('pause')); on('lParty', () => openParty('lob')); on('ptLock', () => { if (G.host) G.host.setLock(!G.host.lock); }); on('ptUn', () => { if (G.host) { G.host.ban.clear(); drawParty(); } }); sure($('ptRe'), () => { if (G.host && G.mode === 'play') G.host.start(G.host.n); }); sure($('ptLob'), () => { if (G.host && G.mode === 'play') G.host.lobby(); }); setInterval(() => { if (partyOpen()) partyTick(); }, 400); on('sFull', fullscreen); for (const b of document.querySelectorAll('[data-back]')) b.addEventListener('click', () => { IO.stop(); if (G.mode === 'join') { reset(); menuScene(); } show(backTo); });
+  LV.forEach((l, i) => { const o = el('option', '', l.tag.replace('LEVEL', 'Level') + ': ' + l.name.toLowerCase().replace(/^./, c => c.toUpperCase())); o.value = i; $('lvl').append(o); }); const bind = (id, k, f) => { const e = $(id); e.value = OPT[k]; e.addEventListener('input', () => { OPT[k] = e.tagName === 'SELECT' ? e.value : +e.value; saveOpt(); f && f(); }); }; bind('sSens', 'sens'); bind('sVol', 'vol', () => SND.vol(OPT.vol)); bind('sVv', 'vvol', () => V.vol(OPT.vvol)); bind('sMus', 'mvol', () => MUS.vol()); bind('sMic', 'talk', () => { V.ptt = V.muted = false; V.live(); }); bind('sBri', 'bright'); bind('sShk', 'shake'); bind('sQ', 'quality', quality); if (IS_IOS && !/iPad/.test(UA)) $('sFull').classList.add('hide');
   const web = /^https?:/.test(location.protocol), H = [['iPhone', ['Open the game link in Safari.', 'Tap the Share button, then Add to Home Screen.', 'Open it from the new icon. That hides the Safari bars and gives you the whole screen.']], ['Samsung and other Android', ['Open the game link in Chrome or Samsung Internet.', 'Open the browser menu, then Add to Home screen or Add page to.', 'Open it from the new icon.']], ['PC', ['It already runs from the file. Double-click it any time.', 'Press F11 for full screen.']]]; if (!web) H.unshift(['You opened this from a file', ['Phones need a web link. Put this one file on any free web host, then send friends the link.', 'You can still host from the file. They join with your room code.']]); for (const [t, L] of H) { const d = el('div'); d.append(el('h3', '', t)); L.forEach((s, i) => d.append(el('p', '', L.length > 1 && t[0] !== 'Y' && t !== 'PC' ? (i + 1) + '. ' + s : s))); $('instb').append(d); } if (IS_STANDALONE) $('mInst').classList.add('hide');
   const c = location.hash.replace('#', '').toUpperCase(); if (/^[A-Z0-9]{5}$/.test(c)) { $('jcode').value = c; G.inv = c; }
 }
@@ -1790,10 +2035,10 @@ async function boot() {
   try {
     const bar = v => { $('bar').firstElementChild.style.width = v * 100 + '%'; }; Q.cap = 1.5e6; quality(); size(); addEventListener('resize', size); if (window.visualViewport) visualViewport.addEventListener('resize', size); addEventListener('orientationchange', () => setTimeout(size, 250)); $('ldP').textContent = 'Painting the walls'; const N = OPT.quality === 'low' ? 256 : 512; await gfx.textures(N, p => bar(p * .6)); gfx.onrestore = async () => { await gfx.textures(N); if (G.lvl) gfx.setLevel(G.lvl); }; $('ldP').textContent = 'Tuning the hum'; await SND.prep(p => bar(.6 + p * .25)); $('ldP').textContent = 'Opening Level 0'; setupInput(); setupMenus(); icons(); await menuScene(); bar(1);
   } catch (e) { console.error(e); return fail('Something broke while loading', String(e && e.message || e).slice(0, 200)); }
-  if (G.inv) { show('join'); $('jMsg').textContent = 'You were invited to room ' + G.inv + '. Tap Join.'; } else show('menu'); lastF = lastH = performance.now(); requestAnimationFrame(frame);
+  if (G.inv) { show('join'); $('jMsg').textContent = 'You were invited to room ' + G.inv + '. Tap Join.'; } else show('menu'); lastF = lastH = performance.now(); requestAnimationFrame(frame); if (OPT.mvol > 0) setTimeout(() => MUS.get('after').catch(() => { }), 400);
   /* a worker timer keeps the host running when its tab is in the background */
   try { const w = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),50)'], { type: 'text/javascript' }))); w.onmessage = hostTick; w.onerror = () => { setInterval(hostTick, 50); }; } catch (e) { setInterval(hostTick, 50); }
-  if (DEV) Object.assign(window, { V, MUTE, others, toLobby, G, me, S, others, ents, FX, gfx, SND, Net, OV, LV, inp, targets, makeLevel, F, Q, OPT, play, render, hud, hostTick, soloGame, hostGame, joinGame, getLevel, LC, LOOPS, DRAW, Seal, chacha, clientMsg, SYN, TX, buildTextures, Host, doAct, interact, ACT, openOv, closeOv, leaveGame, LV, camBasis });
+  if (DEV) Object.assign(window, { MUS, TUNES, LISTS, IO, V, MUTE, others, toLobby, G, me, S, others, ents, FX, gfx, SND, Net, OV, LV, inp, targets, makeLevel, F, Q, OPT, play, render, hud, hostTick, soloGame, hostGame, joinGame, getLevel, LC, LOOPS, DRAW, Seal, chacha, clientMsg, SYN, TX, buildTextures, Host, doAct, interact, ACT, openOv, closeOv, leaveGame, LV, camBasis });
 }
 boot();
 
